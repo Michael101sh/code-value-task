@@ -4,7 +4,7 @@ const ELLIPSIS = "\u2026";
 
 const ChipItemContainer = styled.section`
   align-items: center;
-  color:
+  color: white;
   display: flex;
   height: 30px;
 `;
