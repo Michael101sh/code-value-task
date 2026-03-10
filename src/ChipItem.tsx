@@ -1,4 +1,13 @@
+import styled from "styled-components";
+
 const ELLIPSIS = "\u2026";
+
+const ChipItemContainer = styled.section`
+  align-items: center;
+  color:
+  display: flex;
+  height: 30px;
+`;
 
 interface ChipListProps {
   chip: { label: string };
@@ -8,7 +17,7 @@ interface ChipListProps {
 
 export const ChipItem = ({ chip, index, maxTextLength }: ChipListProps) => {
   return (
-    <section style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+    <ChipItemContainer>
       <div
         style={{
           border: "1px solid #bbbbbb",
@@ -16,10 +25,9 @@ export const ChipItem = ({ chip, index, maxTextLength }: ChipListProps) => {
           borderRadius: "8px",
         }}
         data-testid={`chip-${index}`} // use index of each item here
-        key={index}
       >
-        {`${chip?.label?.slice(0, maxTextLength)} ${ELLIPSIS}`}{" "}
+        {`${chip?.label?.slice(0, maxTextLength)} ${ELLIPSIS}`}
       </div>
-    </section>
+    </ChipItemContainer>
   );
 };
